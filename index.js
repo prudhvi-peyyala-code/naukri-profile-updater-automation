@@ -212,10 +212,7 @@ async function naukriAutomation() {
 
 // Build cron expression for every N minutes
 const cronExpr = `*/${INTERVAL_MINUTES} * * * *`;
-// cron.schedule(cronExpr, naukriAutomation);
+cron.schedule(cronExpr, naukriAutomation);
 
 console.log(`Naukri automation scheduled to run every ${INTERVAL_MINUTES} minutes.`);
-naukriAutomation();
-// CHROME_PATH=/usr/bin/chromium
-// HEADLESS=true
-// // 
+// naukriAutomation();
