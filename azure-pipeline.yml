@@ -1,0 +1,24 @@
+resources:
+  repositories:
+    - repository: k8s-templates
+      type: git
+      name: JioSubscriptionEngine/k8s-templates
+
+trigger:
+  - master
+
+#name: $(Build.DefinitionName)_$(SourceBranchName)_$(Build.BuildId)_$(Date:yyyyMMdd)$(Rev:.r) #Do Not Change
+
+# name: $(Build.DefinitionName)_$(SourceBranchName)_$(Build.BuildId)
+
+name: $(Date:yyyyMMdd)_$(Hours)$(Minutes)$(Seconds)_$(workitem_id)
+
+jobs:
+  - template: tmf635-main.yml@k8s-templates
+    parameters:
+      run_ci: 'true'
+      run_sonar: $(Sonar)
+      run_secops: $(SecOpsFortify)
+      run_release: $(Release)
+      # run_ENV: $(ENV)
+      run_Group: $(Group)
